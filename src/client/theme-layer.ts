@@ -315,7 +315,7 @@ export class LiquidGlassLayer {
       }
     } else {
       el.style.display = 'block'
-      el.style.width = '260px'
+      el.style.width = '280px'
     }
   }
   private popoverObserver: MutationObserver | null = null

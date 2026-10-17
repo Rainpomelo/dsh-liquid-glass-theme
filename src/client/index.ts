@@ -1258,16 +1258,16 @@ html[data-dsh-liquid-glass] [class*="RemotePanel_qrWrap"] {
   border: none !important;
 }
 
-html[data-dsh-liquid-glass] [class*="SidebarRoot"][class*="collapsed"] [class*="primaryActions"],
-html[data-dsh-liquid-glass] [class*="SidebarRoot"][class*="_collapsed"] [class*="_primaryActions"] {
+html:not([data-windows-titlebar])[data-dsh-liquid-glass] [class*="SidebarRoot"][class*="collapsed"] [class*="primaryActions"],
+html:not([data-windows-titlebar])[data-dsh-liquid-glass] [class*="SidebarRoot"][class*="_collapsed"] [class*="_primaryActions"] {
   margin-bottom: 12px !important;
   gap: 12px !important;
 }
 
-html[data-dsh-liquid-glass] [class*="collapsed"] [class*="regionArea"] [class*="sectionHeader"],
-html[data-dsh-liquid-glass] [class*="rail"] [class*="sectionHeader"],
-html[data-dsh-liquid-glass] [class*="collapsed"] [class*="regionArea"] [class*="search"],
-html[data-dsh-liquid-glass] [class*="rail"] [class*="search"] {
+html:not([data-windows-titlebar])[data-dsh-liquid-glass] [class*="collapsed"] [class*="regionArea"] [class*="sectionHeader"],
+html:not([data-windows-titlebar])[data-dsh-liquid-glass] [class*="rail"]:not([class*="railIn"]):not([class*="rail-in"]) [class*="sectionHeader"],
+html:not([data-windows-titlebar])[data-dsh-liquid-glass] [class*="collapsed"] [class*="regionArea"] [class*="search"],
+html:not([data-windows-titlebar])[data-dsh-liquid-glass] [class*="rail"]:not([class*="railIn"]):not([class*="rail-in"]) [class*="search"] {
   display: flex !important;
   justify-content: center !important;
   align-items: center !important;
@@ -1279,12 +1279,12 @@ html[data-dsh-liquid-glass] [class*="rail"] [class*="search"] {
   box-sizing: border-box !important;
 }
 
-html[data-dsh-liquid-glass] [class*="collapsed"] [class*="regionArea"] [class*="headerActions"],
-html[data-dsh-liquid-glass] [class*="rail"] [class*="headerActions"],
-html[data-dsh-liquid-glass] [class*="collapsed"] [class*="regionArea"] [class*="iconButton"],
-html[data-dsh-liquid-glass] [class*="rail"] [class*="iconButton"],
-html[data-dsh-liquid-glass] [class*="collapsed"] [class*="regionArea"] [class*="searchButton"],
-html[data-dsh-liquid-glass] [class*="rail"] [class*="searchButton"] {
+html:not([data-windows-titlebar])[data-dsh-liquid-glass] [class*="collapsed"] [class*="regionArea"] [class*="headerActions"],
+html:not([data-windows-titlebar])[data-dsh-liquid-glass] [class*="rail"]:not([class*="railIn"]):not([class*="rail-in"]) [class*="headerActions"],
+html:not([data-windows-titlebar])[data-dsh-liquid-glass] [class*="collapsed"] [class*="regionArea"] [class*="iconButton"],
+html:not([data-windows-titlebar])[data-dsh-liquid-glass] [class*="rail"]:not([class*="railIn"]):not([class*="rail-in"]) [class*="iconButton"],
+html:not([data-windows-titlebar])[data-dsh-liquid-glass] [class*="collapsed"] [class*="regionArea"] [class*="searchButton"],
+html:not([data-windows-titlebar])[data-dsh-liquid-glass] [class*="rail"]:not([class*="railIn"]):not([class*="rail-in"]) [class*="searchButton"] {
   width: 36px !important;
   max-width: 36px !important;
   height: 36px !important;

@@ -244,7 +244,7 @@ html[data-dsh-liquid-glass] ::-webkit-scrollbar-thumb:active {
 
 
 /* ============================================================================
- * Layer 1: 独立侧边栏雾面磨砂玻璃底板 (自适应展开态 260px 与收起 Rail 态 56px)
+ * Layer 1: 独立侧边栏雾面磨砂玻璃底板 (自适应展开态 280px 与收起 Rail 态 56px / Windows 0px)
  * ========================================================================== */
 [data-dsh-liquid-glass] #dsh-sidebar-underlay,
 [data-dsh-liquid-glass] [data-dsh-sidebar-underlay] {
@@ -252,7 +252,7 @@ html[data-dsh-liquid-glass] ::-webkit-scrollbar-thumb:active {
   top: 0 !important;
   left: 0 !important;
   bottom: 0 !important;
-  width: var(--dsh-sidebar-width, 260px) !important;
+  width: var(--dsh-windows-sidebar-width, var(--dsh-sidebar-width, 280px)) !important;
   z-index: 0 !important;
   pointer-events: none !important;
   background: var(--dsh-l1-bg, rgba(10, 16, 28, 0.35)) !important;
@@ -260,20 +260,33 @@ html[data-dsh-liquid-glass] ::-webkit-scrollbar-thumb:active {
   -webkit-backdrop-filter: blur(var(--dsh-l1-blur, 20px)) !important;
   border-right: 1px solid var(--dsh-l1-border, rgba(255, 255, 255, 0.16)) !important;
   box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.08) !important;
-  transition: width 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 200ms ease !important;
+  transition: width 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 280ms ease !important;
 }
 
-/* CSS 级零延迟兜底：一旦检测到折叠属性，立即将底板宽度压到 56px */
-[data-dsh-liquid-glass]:has([data-sidebar-collapsed]) #dsh-sidebar-underlay,
-[data-dsh-liquid-glass]:has([class*="hHd-Xa_collapsed"]) #dsh-sidebar-underlay,
-[data-dsh-liquid-glass]:has([class*="SidebarRoot"][class*="collapsed"]) #dsh-sidebar-underlay {
+/* 非 Windows 平台折叠到 56px 导轨 */
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass]:has([data-sidebar-collapsed]) #dsh-sidebar-underlay,
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass]:has([class*="hHd-Xa_collapsed"]) #dsh-sidebar-underlay,
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass]:has([class*="_2H3hWW_collapsed"]) #dsh-sidebar-underlay,
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass]:has([class*="SidebarRoot"][class*="collapsed"]) #dsh-sidebar-underlay {
   width: 56px !important;
+}
+
+/* Windows 原生标题栏平台折叠到底板 0px 隐藏 */
+html[data-windows-titlebar] [data-dsh-liquid-glass]:has([data-sidebar-collapsed]) #dsh-sidebar-underlay,
+html[data-windows-titlebar] [data-dsh-liquid-glass]:has([class*="hHd-Xa_collapsed"]) #dsh-sidebar-underlay,
+html[data-windows-titlebar] [data-dsh-liquid-glass]:has([class*="_2H3hWW_collapsed"]) #dsh-sidebar-underlay,
+html[data-windows-titlebar] [data-dsh-liquid-glass]:has([class*="SidebarRoot"][class*="collapsed"]) #dsh-sidebar-underlay {
+  width: 0px !important;
+  opacity: 0 !important;
+  border-right-color: transparent !important;
 }
 
 /* 侧边栏 DOM 容器本身保持 100% 透明直通，无边框无包含块 */
 [data-dsh-liquid-glass] [class*='AppFrame_sidebarCol'],
+[data-dsh-liquid-glass] [class*='BynINW_sidebarCol'],
 [data-dsh-liquid-glass] [class*='sidebarCol'],
 [data-dsh-liquid-glass] [class*='SidebarRoot_root'],
+[data-dsh-liquid-glass] [class*='_2H3hWW_root'],
 [data-dsh-liquid-glass] [class*='SidebarRoot'],
 [data-dsh-liquid-glass] [data-dsh-sidebar-root] {
   background: transparent !important;
@@ -282,6 +295,95 @@ html[data-dsh-liquid-glass] ::-webkit-scrollbar-thumb:active {
   border: none !important;
   border-right: none !important;
   box-shadow: none !important;
+}
+
+/* ============================================================================
+ * 侧边栏平滑出入场动画 (280ms cubic-bezier(0.16, 1, 0.3, 1))
+ * 解决 DSH 原生 [data-animating] 状态与 React 批处理竞态导致的动画概率性失效 snap 闪现
+ * 当用户拖拽调节侧边栏宽度时，[data-dragging] 自动关闭过渡，保持零延迟即时跟手响应
+ * ========================================================================== */
+[data-dsh-liquid-glass] [class*='AppFrame_frame']:not([data-dragging]),
+[data-dsh-liquid-glass] [class*='BynINW_frame']:not([data-dragging]),
+[data-dsh-liquid-glass] [data-dsh-frame]:not([data-dragging]) {
+  transition: grid-template-columns 280ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+[data-dsh-liquid-glass] [class*='AppFrame_handle']:not([data-dragging]),
+[data-dsh-liquid-glass] [class*='BynINW_handle']:not([data-dragging]) {
+  transition: left 280ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* 侧边栏列外框作为滑动视窗容器：严格隐藏溢出，防止宽度缩进时内容外溢或触发展开抖动 */
+[data-dsh-liquid-glass] [class*='AppFrame_sidebarCol'],
+[data-dsh-liquid-glass] [class*='BynINW_sidebarCol'],
+[data-dsh-liquid-glass] [class*='sidebarCol'] {
+  overflow: hidden !important;
+  overflow-x: hidden !important;
+  contain: none !important;
+}
+
+/* 侧边栏内容画布永久锁定为标准 280px 宽度
+ * 侧边栏展开/收缩时仅由外部 grid 列执行平滑抽屉式裁切揭示，
+ * 内部 "工作区"、会话时间戳、图标与功能按钮永不换行、永不挤压变形 */
+[data-dsh-liquid-glass] [class*='AppFrame_sidebarCol'] > [class*='root'],
+[data-dsh-liquid-glass] [class*='BynINW_sidebarCol'] > [class*='root'],
+[data-dsh-liquid-glass] [class*='sidebarCol'] > [class*='root'],
+[data-dsh-liquid-glass] [class*='SidebarRoot_root'],
+[data-dsh-liquid-glass] [class*='_2H3hWW_root'],
+[data-dsh-liquid-glass] [class*='hHd-Xa_root'],
+[data-dsh-liquid-glass] [data-dsh-sidebar-root] {
+  width: var(--dsh-sidebar-width, 280px) !important;
+  min-width: var(--dsh-sidebar-width, 280px) !important;
+  max-width: var(--dsh-sidebar-width, 280px) !important;
+  flex-shrink: 0 !important;
+  box-sizing: border-box !important;
+  overflow-x: hidden !important;
+}
+
+/* Windows 原生标题栏模式折叠：平滑淡出并关闭交互，覆盖原生 display: none 导致的瞬时空白突变 */
+html[data-windows-titlebar] [data-dsh-liquid-glass] [class*='collapsed'] [class*='panelList'],
+html[data-windows-titlebar] [data-dsh-liquid-glass] [class*='_collapsed'] [class*='_panelList'],
+html[data-windows-titlebar] [data-dsh-liquid-glass] [class*='collapsed'] [class*='regionArea'],
+html[data-windows-titlebar] [data-dsh-liquid-glass] [class*='_collapsed'] [class*='_regionArea'],
+html[data-windows-titlebar] [data-dsh-liquid-glass] [class*='collapsed'] [class*='footArea'],
+html[data-windows-titlebar] [data-dsh-liquid-glass] [class*='_collapsed'] [class*='_footArea'] {
+  display: flex !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 180ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Windows 原生标题栏模式展开：平滑淡入并恢复交互 */
+html[data-windows-titlebar] [data-dsh-liquid-glass] [class*='root']:not([class*='collapsed']) [class*='panelList'],
+html[data-windows-titlebar] [data-dsh-liquid-glass] [class*='_root']:not([class*='_collapsed']) [class*='_panelList'],
+html[data-windows-titlebar] [data-dsh-liquid-glass] [class*='root']:not([class*='collapsed']) [class*='regionArea'],
+html[data-windows-titlebar] [data-dsh-liquid-glass] [class*='_root']:not([class*='_collapsed']) [class*='_regionArea'],
+html[data-windows-titlebar] [data-dsh-liquid-glass] [class*='root']:not([class*='collapsed']) [class*='footArea'],
+html[data-windows-titlebar] [data-dsh-liquid-glass] [class*='_root']:not([class*='_collapsed']) [class*='_footArea'] {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  transition: opacity 220ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+/* 严格抑制侧边栏与会话树在过渡动画期间出现水平滚动条 */
+[data-dsh-liquid-glass] [class*='AppFrame_sidebarCol'],
+[data-dsh-liquid-glass] [class*='BynINW_sidebarCol'],
+[data-dsh-liquid-glass] [class*='sidebarCol'],
+[data-dsh-liquid-glass] [class*='SidebarRoot_root'],
+[data-dsh-liquid-glass] [class*='_2H3hWW_root'],
+[data-dsh-liquid-glass] [class*='hHd-Xa_root'],
+[data-dsh-liquid-glass] [data-dsh-sidebar-root],
+[data-dsh-liquid-glass] [class*='treeBody'],
+[data-dsh-liquid-glass] [class*='listArea'] {
+  overflow-x: hidden !important;
+}
+
+[data-dsh-liquid-glass] [class*='sidebarCol']::-webkit-scrollbar:horizontal,
+[data-dsh-liquid-glass] [class*='SidebarRoot']::-webkit-scrollbar:horizontal,
+[data-dsh-liquid-glass] [class*='treeBody']::-webkit-scrollbar:horizontal,
+[data-dsh-liquid-glass] [class*='listArea']::-webkit-scrollbar:horizontal {
+  display: none !important;
+  height: 0 !important;
 }
 
 
@@ -1845,21 +1947,21 @@ html[data-dsh-liquid-glass] [class*='inUse'] {
   color: #ffffff !important;
 }
 
-/* 侧边栏折叠 Rail 模式下所有图标按钮严格保持 36x36px 水平与垂直绝对居中对齐 */
-[data-dsh-liquid-glass] [class*='SidebarRoot'][class*='collapsed'] [class*='primaryActions'],
-[data-dsh-liquid-glass] [class*='SidebarRoot'][class*='_collapsed'] [class*='_primaryActions'] {
+/* 侧边栏折叠 Rail 模式下所有图标按钮严格保持 36x36px 水平与垂直绝对居中对齐 (仅限非 Windows 导轨平台，展开过渡期绝不生效) */
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='SidebarRoot'][class*='collapsed'] [class*='primaryActions'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='SidebarRoot'][class*='_collapsed'] [class*='_primaryActions'] {
   margin-bottom: 12px !important;
   gap: 12px !important;
 }
 
-[data-dsh-liquid-glass] [class*='collapsed'] [class*='regionArea'] [class*='sectionHeader'],
-[data-dsh-liquid-glass] [class*='_collapsed'] [class*='_regionArea'] [class*='_sectionHeader'],
-[data-dsh-liquid-glass] [class*='rail'] [class*='sectionHeader'],
-[data-dsh-liquid-glass] [class*='_rail'] [class*='_sectionHeader'],
-[data-dsh-liquid-glass] [class*='collapsed'] [class*='regionArea'] [class*='search'],
-[data-dsh-liquid-glass] [class*='_collapsed'] [class*='_regionArea'] [class*='_search'],
-[data-dsh-liquid-glass] [class*='rail'] [class*='search'],
-[data-dsh-liquid-glass] [class*='_rail'] [class*='_search'] {
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='collapsed'] [class*='regionArea'] [class*='sectionHeader'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='_collapsed'] [class*='_regionArea'] [class*='_sectionHeader'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='rail']:not([class*='railIn']):not([class*='rail-in']) [class*='sectionHeader'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='_rail']:not([class*='railIn']):not([class*='rail-in']) [class*='_sectionHeader'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='collapsed'] [class*='regionArea'] [class*='search'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='_collapsed'] [class*='_regionArea'] [class*='_search'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='rail']:not([class*='railIn']):not([class*='rail-in']) [class*='search'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='_rail']:not([class*='railIn']):not([class*='rail-in']) [class*='_search'] {
   justify-content: center !important;
   align-items: center !important;
   padding: 0 !important;
@@ -1870,20 +1972,20 @@ html[data-dsh-liquid-glass] [class*='inUse'] {
   box-sizing: border-box !important;
 }
 
-[data-dsh-liquid-glass] [class*='collapsed'] [class*='regionArea'] [class*='headerActions'],
-[data-dsh-liquid-glass] [class*='_collapsed'] [class*='_regionArea'] [class*='_headerActions'],
-[data-dsh-liquid-glass] [class*='rail']:not([class*='railIn']):not([class*='rail-in']) [class*='headerActions'],
-[data-dsh-liquid-glass] [class*='_rail']:not([class*='railIn']):not([class*='rail-in']) [class*='_headerActions'],
-[data-dsh-liquid-glass] [class*='collapsed'] [class*='regionArea'] [class*='iconButton']:not([class*='toggle']):not([class*='_toggle']),
-[data-dsh-liquid-glass] [class*='_collapsed'] [class*='_regionArea'] [class*='_iconButton']:not([class*='toggle']):not([class*='_toggle']),
-[data-dsh-liquid-glass] [class*='collapsed'] [class*='footArea'] [class*='iconButton'],
-[data-dsh-liquid-glass] [class*='_collapsed'] [class*='_footArea'] [class*='_iconButton'],
-[data-dsh-liquid-glass] [class*='rail']:not([class*='railIn']):not([class*='rail-in']) [class*='iconButton']:not([class*='toggle']):not([class*='_toggle']),
-[data-dsh-liquid-glass] [class*='_rail']:not([class*='railIn']):not([class*='rail-in']) [class*='_iconButton']:not([class*='toggle']):not([class*='_toggle']),
-[data-dsh-liquid-glass] [class*='collapsed'] [class*='regionArea'] [class*='searchButton'],
-[data-dsh-liquid-glass] [class*='_collapsed'] [class*='_regionArea'] [class*='_searchButton'],
-[data-dsh-liquid-glass] [class*='rail']:not([class*='railIn']):not([class*='rail-in']) [class*='searchButton'],
-[data-dsh-liquid-glass] [class*='_rail']:not([class*='railIn']):not([class*='rail-in']) [class*='_searchButton'] {
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='collapsed'] [class*='regionArea'] [class*='headerActions'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='_collapsed'] [class*='_regionArea'] [class*='_headerActions'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='rail']:not([class*='railIn']):not([class*='rail-in']) [class*='headerActions'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='_rail']:not([class*='railIn']):not([class*='rail-in']) [class*='_headerActions'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='collapsed'] [class*='regionArea'] [class*='iconButton']:not([class*='toggle']):not([class*='_toggle']),
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='_collapsed'] [class*='_regionArea'] [class*='_iconButton']:not([class*='toggle']):not([class*='_toggle']),
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='collapsed'] [class*='footArea'] [class*='iconButton'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='_collapsed'] [class*='_footArea'] [class*='_iconButton'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='rail']:not([class*='railIn']):not([class*='rail-in']) [class*='iconButton']:not([class*='toggle']):not([class*='_toggle']),
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='_rail']:not([class*='railIn']):not([class*='rail-in']) [class*='_iconButton']:not([class*='toggle']):not([class*='_toggle']),
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='collapsed'] [class*='regionArea'] [class*='searchButton'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='_collapsed'] [class*='_regionArea'] [class*='_searchButton'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='rail']:not([class*='railIn']):not([class*='rail-in']) [class*='searchButton'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='_rail']:not([class*='railIn']):not([class*='rail-in']) [class*='_searchButton'] {
   width: 36px !important;
   max-width: 36px !important;
   height: 36px !important;
