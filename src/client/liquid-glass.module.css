@@ -1815,6 +1815,10 @@ html[data-dsh-liquid-glass] [class*='inUse'] {
 [data-dsh-liquid-glass] [class*='WorkspaceBrowser'] [class*='_iconButton'],
 [data-dsh-liquid-glass] [class*='sectionHeader'] [class*='iconButton'],
 [data-dsh-liquid-glass] [class*='sectionHeader'] [class*='_iconButton'],
+[data-dsh-liquid-glass] [class*='logoRow'] [class*='iconButton'],
+[data-dsh-liquid-glass] [class*='_logoRow'] [class*='_iconButton'],
+[data-dsh-liquid-glass] button[class*='toggle'],
+[data-dsh-liquid-glass] button[class*='_toggle'],
 [data-dsh-liquid-glass] [class*='SidebarRoot'] [class*='iconButton'],
 [data-dsh-liquid-glass] [class*='SidebarRoot'] [class*='_iconButton'] {
   border: none !important;
@@ -1831,6 +1835,10 @@ html[data-dsh-liquid-glass] [class*='inUse'] {
 [data-dsh-liquid-glass] [class*='WorkspaceBrowser'] [class*='_iconButton']:hover,
 [data-dsh-liquid-glass] [class*='sectionHeader'] [class*='iconButton']:hover,
 [data-dsh-liquid-glass] [class*='sectionHeader'] [class*='_iconButton']:hover,
+[data-dsh-liquid-glass] [class*='logoRow'] [class*='iconButton']:hover,
+[data-dsh-liquid-glass] [class*='_logoRow'] [class*='_iconButton']:hover,
+[data-dsh-liquid-glass] button[class*='toggle']:hover,
+[data-dsh-liquid-glass] button[class*='_toggle']:hover,
 [data-dsh-liquid-glass] [class*='SidebarRoot'] [class*='iconButton']:hover,
 [data-dsh-liquid-glass] [class*='SidebarRoot'] [class*='_iconButton']:hover {
   background: rgba(255, 255, 255, 0.10) !important;
@@ -1864,16 +1872,18 @@ html[data-dsh-liquid-glass] [class*='inUse'] {
 
 [data-dsh-liquid-glass] [class*='collapsed'] [class*='regionArea'] [class*='headerActions'],
 [data-dsh-liquid-glass] [class*='_collapsed'] [class*='_regionArea'] [class*='_headerActions'],
-[data-dsh-liquid-glass] [class*='rail'] [class*='headerActions'],
-[data-dsh-liquid-glass] [class*='_rail'] [class*='_headerActions'],
-[data-dsh-liquid-glass] [class*='collapsed'] [class*='regionArea'] [class*='iconButton'],
-[data-dsh-liquid-glass] [class*='_collapsed'] [class*='_regionArea'] [class*='_iconButton'],
-[data-dsh-liquid-glass] [class*='rail'] [class*='iconButton'],
-[data-dsh-liquid-glass] [class*='_rail'] [class*='_iconButton'],
+[data-dsh-liquid-glass] [class*='rail']:not([class*='railIn']):not([class*='rail-in']) [class*='headerActions'],
+[data-dsh-liquid-glass] [class*='_rail']:not([class*='railIn']):not([class*='rail-in']) [class*='_headerActions'],
+[data-dsh-liquid-glass] [class*='collapsed'] [class*='regionArea'] [class*='iconButton']:not([class*='toggle']):not([class*='_toggle']),
+[data-dsh-liquid-glass] [class*='_collapsed'] [class*='_regionArea'] [class*='_iconButton']:not([class*='toggle']):not([class*='_toggle']),
+[data-dsh-liquid-glass] [class*='collapsed'] [class*='footArea'] [class*='iconButton'],
+[data-dsh-liquid-glass] [class*='_collapsed'] [class*='_footArea'] [class*='_iconButton'],
+[data-dsh-liquid-glass] [class*='rail']:not([class*='railIn']):not([class*='rail-in']) [class*='iconButton']:not([class*='toggle']):not([class*='_toggle']),
+[data-dsh-liquid-glass] [class*='_rail']:not([class*='railIn']):not([class*='rail-in']) [class*='_iconButton']:not([class*='toggle']):not([class*='_toggle']),
 [data-dsh-liquid-glass] [class*='collapsed'] [class*='regionArea'] [class*='searchButton'],
 [data-dsh-liquid-glass] [class*='_collapsed'] [class*='_regionArea'] [class*='_searchButton'],
-[data-dsh-liquid-glass] [class*='rail'] [class*='searchButton'],
-[data-dsh-liquid-glass] [class*='_rail'] [class*='_searchButton'] {
+[data-dsh-liquid-glass] [class*='rail']:not([class*='railIn']):not([class*='rail-in']) [class*='searchButton'],
+[data-dsh-liquid-glass] [class*='_rail']:not([class*='railIn']):not([class*='rail-in']) [class*='_searchButton'] {
   width: 36px !important;
   max-width: 36px !important;
   height: 36px !important;
@@ -1887,20 +1897,106 @@ html[data-dsh-liquid-glass] [class*='inUse'] {
   box-sizing: border-box !important;
 }
 
-/* 保证折叠状态下 toggle 按钮中鲸鱼图标 (railFish) 与展开面板图标 (panelIcon) 严格互斥显隐 */
-[data-dsh-liquid-glass] [class*='collapsed'] [class*='toggle'] [class*='panelIcon'],
-[data-dsh-liquid-glass] [class*='_collapsed'] [class*='_toggle'] [class*='_panelIcon'] {
+/* 保证 macOS 折叠导轨模式下 toggle 按钮中鲸鱼图标 (railFish) 与展开面板图标 (panelIcon) 互斥显隐 (Windows 原生标题栏不参与) */
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='collapsed'] [class*='toggle'] [class*='panelIcon'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='_collapsed'] [class*='_toggle'] [class*='_panelIcon'] {
   display: none !important;
 }
 
-[data-dsh-liquid-glass] [class*='collapsed'] [class*='toggle']:hover [class*='panelIcon'],
-[data-dsh-liquid-glass] [class*='_collapsed'] [class*='_toggle']:hover [class*='_panelIcon'] {
-  display: block !important;
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='collapsed'] [class*='toggle']:hover [class*='panelIcon'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='_collapsed'] [class*='_toggle']:hover [class*='_panelIcon'] {
+  display: inline-flex !important;
 }
 
-[data-dsh-liquid-glass] [class*='collapsed'] [class*='toggle']:hover [class*='railFish'],
-[data-dsh-liquid-glass] [class*='_collapsed'] [class*='_toggle']:hover [class*='_railFish'] {
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='collapsed'] [class*='toggle']:hover [class*='railFish'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='_collapsed'] [class*='_toggle']:hover [class*='_railFish'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='collapsed'] [class*='toggle']:hover [class*='railMark'],
+html:not([data-windows-titlebar]) [data-dsh-liquid-glass] [class*='_collapsed'] [class*='_toggle']:hover [class*='_railMark'] {
   display: none !important;
+}
+
+/* ============================================================================
+ * Windows 原生标题栏顶栏按钮尺寸与基线绝对居中锁定
+ * 确保侧边栏收起/展开时，Toggle 按钮 [ | ] 与 New Session 按钮 (+) 严格为 28x28px 圆形，
+ * 垂直位置恒定居中于 40px 高度的原生标题栏 (top: 6px)，并与 "应用"、"编辑" 菜单及系统控件完美对齐。
+ * ========================================================================== */
+[data-windows-titlebar] button[class*='toggle'],
+[data-windows-titlebar] button[class*='_toggle'],
+[data-windows-titlebar] [class*='logoRow'] button[class*='iconButton'],
+[data-windows-titlebar] [class*='_logoRow'] button[class*='_iconButton'],
+[data-windows-titlebar] [class*='collapsed'] button[class*='toggle'],
+[data-windows-titlebar] [class*='_collapsed'] button[class*='_toggle'],
+[data-windows-titlebar] [class*='collapsed'] button[class*='newSession'],
+[data-windows-titlebar] [class*='_collapsed'] button[class*='_newSession'],
+html[data-windows-titlebar] button[class*='toggle'],
+html[data-windows-titlebar] button[class*='_toggle'],
+html[data-windows-titlebar] [class*='logoRow'] button[class*='iconButton'],
+html[data-windows-titlebar] [class*='_logoRow'] button[class*='_iconButton'],
+html[data-windows-titlebar] [class*='collapsed'] button[class*='toggle'],
+html[data-windows-titlebar] [class*='_collapsed'] button[class*='_toggle'],
+html[data-windows-titlebar] [class*='collapsed'] button[class*='newSession'],
+html[data-windows-titlebar] [class*='_collapsed'] button[class*='_newSession'] {
+  width: 28px !important;
+  min-width: 28px !important;
+  max-width: 28px !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  max-height: 28px !important;
+  top: calc((var(--dsh-windows-titlebar-height, 40px) - 28px) / 2) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 50% !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 28px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+[data-windows-titlebar] button[class*='toggle']:hover,
+[data-windows-titlebar] button[class*='_toggle']:hover,
+[data-windows-titlebar] [class*='logoRow'] button[class*='iconButton']:hover,
+[data-windows-titlebar] [class*='_logoRow'] button[class*='_iconButton']:hover,
+[data-windows-titlebar] [class*='collapsed'] button[class*='toggle']:hover,
+[data-windows-titlebar] [class*='_collapsed'] button[class*='_toggle']:hover,
+[data-windows-titlebar] [class*='collapsed'] button[class*='newSession']:hover,
+[data-windows-titlebar] [class*='_collapsed'] button[class*='_newSession']:hover,
+html[data-windows-titlebar] button[class*='toggle']:hover,
+html[data-windows-titlebar] button[class*='_toggle']:hover,
+html[data-windows-titlebar] [class*='logoRow'] button[class*='iconButton']:hover,
+html[data-windows-titlebar] [class*='_logoRow'] button[class*='_iconButton']:hover,
+html[data-windows-titlebar] [class*='collapsed'] button[class*='toggle']:hover,
+html[data-windows-titlebar] [class*='_collapsed'] button[class*='_toggle']:hover,
+html[data-windows-titlebar] [class*='collapsed'] button[class*='newSession']:hover,
+html[data-windows-titlebar] [class*='_collapsed'] button[class*='_newSession']:hover {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border-radius: 50% !important;
+  border: none !important;
+  transform: none !important;
+}
+
+/* 内部图标保持 16x16 严格居中对齐 */
+[data-windows-titlebar] button[class*='toggle'] svg,
+[data-windows-titlebar] button[class*='_toggle'] svg,
+[data-windows-titlebar] button[class*='toggle'] [class*='panelIcon'],
+[data-windows-titlebar] button[class*='_toggle'] [class*='_panelIcon'],
+[data-windows-titlebar] button[class*='newSession'] svg,
+html[data-windows-titlebar] button[class*='toggle'] svg,
+html[data-windows-titlebar] button[class*='_toggle'] svg,
+html[data-windows-titlebar] button[class*='toggle'] [class*='panelIcon'],
+html[data-windows-titlebar] button[class*='_toggle'] [class*='_panelIcon'],
+html[data-windows-titlebar] button[class*='newSession'] svg {
+  display: inline-flex !important;
+  width: 16px !important;
+  height: 16px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  flex: none !important;
+  vertical-align: middle !important;
 }
 
 /* 3. 内框：表单输入框、密码框与下拉菜单 (Layer 1 雾面基底，严格限定在设置卡片与表单字段内部，绝不污染对话框 Composer) */
