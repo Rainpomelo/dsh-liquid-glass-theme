@@ -215,6 +215,27 @@ html[data-dsh-liquid-glass] [class*="ContextMeter_panel"] {
   box-shadow: var(--dsh-l1-shadow, 0 28px 72px rgba(0, 0, 0, 0.60)), inset 0 1.5px 1px var(--dsh-l1-rim, rgba(255, 255, 255, 0.40)) !important;
   color: var(--dsw-alias-label-primary) !important;
   overflow: hidden !important;
+  min-width: 172px !important;
+  width: max-content !important;
+  max-width: 360px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-dsh-liquid-glass] [class*="Menu_viewport"] {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow-x: hidden !important;
+}
+
+html[data-dsh-liquid-glass] [class*='Menu_list']::-webkit-scrollbar:horizontal,
+html[data-dsh-liquid-glass] [class*='Menu_viewport']::-webkit-scrollbar:horizontal,
+html[data-dsh-liquid-glass] [class*='MenuSurface']::-webkit-scrollbar:horizontal,
+html[data-dsh-liquid-glass] [role='menu']::-webkit-scrollbar:horizontal,
+html[data-dsh-liquid-glass] [role='listbox']::-webkit-scrollbar:horizontal {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
 }
 
 html[data-dsh-liquid-glass] [data-dsh-context-panel] [class*='headline'],
@@ -288,10 +309,14 @@ html[data-dsh-liquid-glass] div[role="menu"] button[role="menuitem"],
 html[data-dsh-liquid-glass] div[role="menu"] [role="menuitem"],
 html[data-dsh-liquid-glass] [class*="ModelSelect_item"],
 html[data-dsh-liquid-glass] [class*="Select_item"] {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
   background: transparent !important;
   border-radius: 12px !important;
   border: 1px solid transparent !important;
   color: #ffffff !important;
+  transform: none !important;
   transition: all 140ms cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
@@ -303,6 +328,7 @@ html[data-dsh-liquid-glass] [class*="Select_item"]:hover {
   background: rgba(255, 255, 255, 0.08) !important;
   color: #ffffff !important;
   border-color: rgba(255, 255, 255, 0.12) !important;
+  transform: none !important;
 }
 
 html[data-dsh-liquid-glass] [class*="Menu_entry"][aria-checked="true"],
@@ -322,9 +348,21 @@ html[data-dsh-liquid-glass] [class*="Menu_label"] {
   font-weight: 600 !important;
 }
 
+html[data-dsh-liquid-glass] [class*="Menu_itemLabel"] {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
 html[data-dsh-liquid-glass] [class*="Menu_description"],
-html[data-dsh-liquid-glass] [class*="Menu_hint"],
+html[data-dsh-liquid-glass] [class*="Menu_hint"] {
+  color: rgba(255, 255, 255, 0.65) !important;
+}
+
 html[data-dsh-liquid-glass] [class*="Menu_shortcut"] {
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+  margin-inline-start: auto !important;
   color: rgba(255, 255, 255, 0.65) !important;
 }
 
