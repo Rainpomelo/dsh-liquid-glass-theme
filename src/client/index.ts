@@ -609,8 +609,11 @@ html[data-dsh-liquid-glass] [class*="modelInlinePanel"] {
   border-radius: 14px !important;
   box-shadow: inset 0 1px 0 var(--dsh-l1-rim, rgba(255, 255, 255, 0.20)), 0 4px 16px rgba(0, 0, 0, 0.25) !important;
   padding: 6px !important;
-  max-height: 240px;
-  overflow-y: auto;
+  max-height: 260px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  overscroll-behavior: contain !important;
+  touch-action: pan-y !important;
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -654,6 +657,8 @@ html[data-dsh-liquid-glass] .dsh-model-select-groups {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-height: 0;
+  width: 100%;
 }
 
 html[data-dsh-liquid-glass] .dsh-model-select-group {
@@ -670,8 +675,7 @@ html[data-dsh-liquid-glass] [class*="ModelSelect_groupTitle"] {
   text-transform: none !important;
   letter-spacing: 0.02em !important;
   padding: 4px 8px 2px 8px !important;
-  position: sticky;
-  top: 0;
+  position: static !important;
   background: transparent !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -2187,26 +2191,40 @@ html[data-dsh-liquid-glass] ::-webkit-scrollbar-thumb:active {
   // 0.1.0-rc.x/0.1.1-rc.x do not publish would silently skip the registration
   // instead of degrading.
   ctx.inject(['slots', 'modelDirectories', 'sessions'], (scope: any) => {
-    const models = scope.modelDirectories
-    const sessions = scope.sessions
-    scope.slots.inject('conversation.input.model', () => scope.slots.register({
-      name: 'conversation.input.model',
-      priority: -10,
-      // Bind to the model-selection plugin's registered `model` namespace.
-      // Passing the package id here makes the slot renderer print translation keys.
-      locale: 'model',
-      inject: (sessionId: string) => {
-        const directory = models.directoryFor(sessionId)
-        const available = sessions ? sessions.subagentAddress(sessionId) === void 0 : true
-        return {
-          available,
-          directory: directory.store,
-          load: () => {
-            if (available) directory.load().catch(() => {})
+    const register = (targetScope: any) => {
+      const models = targetScope.modelDirectories
+      const sessions = targetScope.sessions
+      console.log('[LiquidGlass] Registering AccordionModelSelect on conversation.input.model at priority -10')
+      return targetScope.slots.inject('conversation.input.model', () => {
+        console.log('[LiquidGlass] slots.inject fired for conversation.input.model')
+        return targetScope.slots.register({
+          name: 'conversation.input.model',
+          priority: -10,
+          // Bind to the model-selection plugin's registered `model` namespace.
+          // Passing the package id here makes the slot renderer print translation keys.
+          locale: 'model',
+          inject: (sessionId: string) => {
+            const directory = models.directoryFor(sessionId)
+            const available = sessions ? sessions.subagentAddress(sessionId) === void 0 : true
+            return {
+              available,
+              directory: directory.store,
+              load: () => {
+                if (available) directory.load().catch(() => {})
+              },
+              select: (selection: any) => (available ? directory.select(selection).then((res: any) => (res && res.ok === false ? false : true), () => false) : Promise.resolve(false)),
+            }
           },
-          select: (selection: any) => (available ? directory.select(selection).then(() => true, () => false) : Promise.resolve(false)),
-        }
-      },
-    }, AccordionModelSelect))
+        }, AccordionModelSelect)
+      })
+    }
+
+    if (typeof scope.inject === 'function') {
+      scope.inject(['remote', 'remote.session'], (innerScope: any) => {
+        register(innerScope)
+      })
+    } else {
+      register(scope)
+    }
   })
 }
