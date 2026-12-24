@@ -239,6 +239,6 @@ node --test tests/*.test.mjs   # 测试
 
 ---
 
-## 开源协议
+## 许可协议
 
-[MIT License](LICENSE)
+[MIT + No Capture License (MITNC-1.1)](LICENSE)（Source-Available，非 OSI 开源）

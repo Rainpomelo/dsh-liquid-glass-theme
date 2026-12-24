@@ -46,7 +46,7 @@
     "watch": "node build.mjs --watch",
     "test": "node --test tests/*.test.mjs"
   },
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "peerDependencies": {
     "@deepseek-ai/dsh-client-locale": "^0.1.0-rc.5 || ^0.2.0-rc.2",
     "@deepseek-ai/dsh-client-store": "^0.1.0-rc.5 || ^0.2.0-rc.2",
