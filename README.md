@@ -1,5 +1,7 @@
 # DeepSeek Harness — 液态玻璃与动态壁纸主题
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](LICENSE)
+
 > Liquid Glass & Live Wallpaper for DeepSeek Harness
 
 基于 WebGL 的液态透镜折射、水波交互、分层毛玻璃，以及自定义图片/视频壁纸。
